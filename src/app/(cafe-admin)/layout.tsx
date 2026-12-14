@@ -1,6 +1,7 @@
 "use client";
 
 import { DashboardLayout } from "@/components/layout/DashboardLayout";
+import { CafeOperationsProvider } from "@/context/cafe-operations-context";
 
 export default function CafeAdminLayout({
   children,
@@ -8,6 +9,8 @@ export default function CafeAdminLayout({
   children: React.ReactNode;
 }) {
   return (
-    <DashboardLayout requiredRole="cafe_admin">{children}</DashboardLayout>
+    <CafeOperationsProvider>
+      <DashboardLayout requiredRole="cafe_admin">{children}</DashboardLayout>
+    </CafeOperationsProvider>
   );
 }
