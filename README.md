@@ -1,15 +1,15 @@
-# CafeSaaS — Cafe Management Platform (Part 1)
+# CafeSaaS — Cafe Management Platform
 
-Production-ready multi-tenant Cafe Management SaaS frontend.
+Multi-tenant Cafe Management SaaS (Next.js + TypeScript + Tailwind).
+
+## Status
+
+- **Part 1** — Foundation, premium UI, auth UI, Super Admin + Cafe Admin dashboards, mock data
+- **Part 2** — Core operations: Live Floor, sessions + real timer, menu, orders, billing, invoices (localStorage)
 
 ## Tech Stack
 
-- Next.js 16 (App Router)
-- TypeScript
-- Tailwind CSS 4
-- Lucide React
-- Recharts
-- Mock data (ready for Supabase integration)
+- Next.js 16 (App Router) · TypeScript · Tailwind CSS 4 · Lucide · Recharts
 
 ## Getting Started
 
@@ -23,53 +23,43 @@ Open [http://localhost:3000](http://localhost:3000).
 ## Demo Login
 
 1. Go to `/login`
-2. Enter any email/password and sign in
-3. Select a role:
-   - **Super Admin** — Platform management
-   - **Cafe Admin** — Urban Brew Cafe operations
+2. Enter any email/password → Sign in
+3. Choose **Super Admin** or **Cafe Admin** (Urban Brew Cafe)
+
+## Part 2 — Core Operations
+
+Local persistence key: `cafe_saas_ops_v1`
+
+### Cafe Admin flows
+
+1. **Cabins & Tables** — Create/edit spaces with **per-space** hourly rates  
+2. **Live Floor** — Start session → live `HH:MM:SS` timer (from start timestamp) → Add Order → Bill → Complete & Pay  
+3. **Menu** — Categories + items; price changes do not alter past order lines  
+4. **Orders** — Multi-order per session; status workflow  
+5. **Billing** — Active bills, invoices, session history, print invoice  
+
+### Architecture
+
+```
+src/lib/billing.ts              # usage charge, tax, timer math
+src/lib/cafe-repository.ts      # localStorage CRUD + business rules
+src/context/cafe-operations-context.tsx
+src/hooks/useSessionTimer.ts    # refresh-safe timer
+```
+
+Rate and order line prices are **snapshotted** so later menu/space edits never rewrite history.
 
 ## Structure
 
 ```
-src/
-  app/
-    (auth)/login          # Login + demo role selector
-    (super-admin)/        # Super Admin routes (/dashboard, /cafes, ...)
-    (cafe-admin)/cafe/    # Cafe Admin routes (/cafe/dashboard, ...)
-  components/
-    ui/                   # Reusable UI primitives
-    layout/               # Sidebar, Header, DashboardLayout
-  data/mock.ts            # All mock data
-  types/index.ts          # TypeScript interfaces
-  lib/                    # Utils + Auth context
+src/app/(auth)/login
+src/app/(super-admin)/...     # Platform admin
+src/app/(cafe-admin)/cafe/... # Cafe operations
+src/components/
+src/data/mock.ts
+src/types/
 ```
 
-## Features (Part 1)
+## License
 
-### Super Admin
-- Dashboard with KPIs, charts, recent cafes, activity
-- Cafes list with search/filters/actions
-- Add New Cafe form
-- Cafe detail page
-- Subscriptions management
-- Plans cards
-- Platform users, notifications, activity logs, settings
-
-### Cafe Admin (Urban Brew Cafe)
-- Dashboard with KPIs, sales chart, active sessions, recent orders
-- Live Floor with real-time space status
-- Cabins & Tables management (individual hourly pricing)
-- Menu management (categories + items)
-- Orders with status workflow
-- Billing / pending bills
-- Staff, Expenses, Reports
-- Notifications
-- Cafe Settings
-
-## Multi-tenancy Ready
-
-All types and mock data include `cafe_id`. Auth context is structured for easy Supabase Auth + RLS swap-in.
-
-## Design System
-
-White minimal SaaS — soft off-white backgrounds, white cards, thin borders, soft shadows, indigo accent, generous whitespace.
+Private project.
